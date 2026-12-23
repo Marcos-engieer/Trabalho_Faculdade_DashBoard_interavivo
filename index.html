@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 4 - Dashboard com APIs</title>
+
+    <!-- Aplica o tema salvo ANTES da primeira renderização (evita "piscar" ao abrir a página) -->
+    <script>
+        document.documentElement.classList.add('sem-transicao');
+        try {
+            if (localStorage.getItem('temaPreferido') === 'escuro') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        } catch (e) { /* localStorage indisponível: segue no tema claro */ }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1>📊 Meu Dashboard</h1>
+        <div class="header-actions">
+            <button id="btn-tema" class="btn-secundario">🌙 Modo Escuro</button>
+            <button id="btn-atualizar">🔄 Atualizar Dados</button>
+        </div>
+    </header>
+
+    <!-- Grid principal do Dashboard -->
+    <main class="dashboard-grid">
+
+        <!-- Card 1: Clima + gráfico de umidade (Open-Meteo) -->
+        <section class="card">
+            <h2>🌤️ Clima Atual (Goiânia)</h2>
+            <div id="clima-conteudo" class="card-body">
+                <p class="loading">Carregando clima...</p>
+            </div>
+        </section>
+
+        <!-- Card 2: Previsão de 7 dias + gráfico (Open-Meteo) -->
+        <section class="card">
+            <h2>📅 Previsão de 7 Dias (Goiânia)</h2>
+            <div id="previsao-conteudo" class="card-body">
+                <p class="loading">Carregando previsão...</p>
+            </div>
+        </section>
+
+        <!-- Card 3: Consulta de CEP (BrasilAPI) -->
+        <section class="card">
+            <h2>📍 Consulta Rápida de CEP</h2>
+            <div class="input-group">
+                <input type="text" id="input-cep" placeholder="Digite o CEP (ex: 74000000)" maxlength="8" inputmode="numeric">
+                <button id="btn-buscar-cep">Buscar</button>
+            </div>
+            <div id="cep-conteudo" class="card-body">
+                <p>Digite um CEP acima para consultar.</p>
+            </div>
+        </section>
+
+        <!-- Card 4: Câmbio (AwesomeAPI) -->
+        <section class="card">
+            <h2>💱 Câmbio e Bitcoin</h2>
+            <div id="cambio-conteudo" class="card-body">
+                <p class="loading">Carregando cotações...</p>
+            </div>
+        </section>
+
+        <!-- Card 5: Taxas econômicas (BrasilAPI) -->
+        <section class="card">
+            <h2>🏦 Taxas: Selic, CDI e IPCA</h2>
+            <div id="taxas-conteudo" class="card-body">
+                <p class="loading">Carregando taxas...</p>
+            </div>
+        </section>
+
+        <!-- Card 6: Próximo feriado (BrasilAPI) -->
+        <section class="card">
+            <h2>🎉 Próximo Feriado</h2>
+            <div id="feriado-conteudo" class="card-body">
+                <p class="loading">Procurando o próximo feriado...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

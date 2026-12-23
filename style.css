@@ -1,0 +1,418 @@
+/* ==========================================
+   PALETA (tema claro padrão, tons suaves)
+   ========================================== */
+:root {
+    --bg-color: #eef2f7;
+    --card-bg: #fbfcfe;
+    --primary: #5b80c9;
+    --on-primary: #ffffff;
+    --secondary: #8a9ab3;
+    --text-main: #3b4558;
+    --text-muted: #7d8a9e;
+    --border-color: #dde3ec;
+    --input-bg: #ffffff;
+    --erro: #d46a6a;
+    --alta: #4f9d7a;
+    --baixa: #d46a6a;
+    --temp: #dd8f55;
+    --sombra: rgba(70, 90, 130, 0.10);
+}
+
+/* Variáveis sobrescritas quando o tema escuro está ativo (classe na tag <html>) */
+:root.dark-mode {
+    --bg-color: #1a1f2b;
+    --card-bg: #232a38;
+    --primary: #8aa4e6;
+    --on-primary: #141a2a;
+    --secondary: #3a4559;
+    --text-main: #e6eaf2;
+    --text-muted: #98a3b8;
+    --border-color: #323c4f;
+    --input-bg: #1a1f2b;
+    --erro: #f08a8a;
+    --alta: #7fcaa3;
+    --baixa: #f08a8a;
+    --temp: #f0b27a;
+    --sombra: rgba(0, 0, 0, 0.30);
+}
+
+/* ==========================================
+   BASE
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Transição suave de TODAS as cores ao trocar de tema.
+       Antes só alguns elementos animavam, então bordas, inputs e textos "pulavam". */
+    transition:
+        background-color 0.6s ease,
+        color 0.6s ease,
+        border-color 0.6s ease,
+        box-shadow 0.6s ease,
+        fill 0.6s ease,
+        stroke 0.6s ease,
+        opacity 0.2s ease,
+        transform 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Desliga as transições enquanto a página carrega (evita "piscar" com o tema salvo) */
+:root.sem-transicao,
+:root.sem-transicao * {
+    transition: none !important;
+}
+
+/* Respeita quem prefere menos animação no sistema */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 20px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   CABEÇALHO
+   ========================================== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--card-bg);
+    padding: 15px 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px var(--sombra);
+    margin-bottom: 20px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ==========================================
+   BOTÕES
+   ========================================== */
+button {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button.btn-secundario {
+    background-color: var(--secondary);
+    color: #ffffff;
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.88;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* ==========================================
+   GRID E CARDS
+   ========================================== */
+.dashboard-grid {
+    display: grid;
+    /* Colunas automáticas de no mínimo 300px */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card h2 {
+    font-size: 1.15rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ==========================================
+   FORMULÁRIO
+   ========================================== */
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    border-radius: 8px;
+}
+
+input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+/* ==========================================
+   ESTADOS E CONTEÚDO DOS CARDS
+   ========================================== */
+.loading {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.erro {
+    color: var(--erro);
+    font-weight: 600;
+}
+
+/* Câmbio */
+.linha-moeda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.linha-moeda small {
+    margin-left: 6px;
+    font-weight: 600;
+}
+
+.alta  { color: var(--alta); }
+.baixa { color: var(--baixa); }
+
+/* Feriado */
+.destaque {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Gráfico de temperatura e umidade (SVG) */
+.subtitulo {
+    margin-top: 6px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.grafico {
+    width: 100%;
+    height: auto;
+}
+
+.g-grade {
+    stroke: var(--border-color);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+.g-eixo {
+    fill: var(--text-muted);
+    font-size: 9px;
+}
+
+.g-eixo-temp { fill: var(--temp); }
+.g-eixo-umid { fill: var(--primary); }
+
+.g-linha {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.g-linha-temp { stroke: var(--temp); }
+.g-linha-umid { stroke: var(--primary); }
+
+/* Previsão: mínima tracejada e barras de chuva */
+.g-linha-min {
+    stroke: var(--temp);
+    stroke-dasharray: 5 4;
+    opacity: 0.75;
+}
+
+.g-barra {
+    fill: var(--primary);
+    fill-opacity: 0.28;
+}
+
+.traco {
+    display: inline-block;
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed var(--temp);
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.ponto {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.ponto-temp { background-color: var(--temp); }
+.ponto-umid { background-color: var(--primary); }
+
+/* Previsão de 7 dias */
+.linha-previsao {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.linha-previsao:last-child {
+    border-bottom: none;
+}
+
+.linha-previsao .chuva {
+    color: var(--primary);
+    font-size: 0.9rem;
+}
+
+small {
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   FLUIDEZ: ANIMAÇÕES E INTERAÇÕES SUAVES
+   ========================================== */
+
+/* Animação base: surge de baixo para cima, com fade.
+   Usa "backwards" (e não "both") para não travar o transform final,
+   senão o efeito de hover dos cards deixaria de funcionar. */
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+@keyframes pulsar {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.45; }
+}
+
+@keyframes crescer {
+    from { transform: scaleY(0); }
+}
+
+/* Os cards entram um depois do outro */
+.card {
+    animation: surgir 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.00s; }
+.card:nth-child(2) { animation-delay: 0.06s; }
+.card:nth-child(3) { animation-delay: 0.12s; }
+.card:nth-child(4) { animation-delay: 0.18s; }
+.card:nth-child(5) { animation-delay: 0.24s; }
+.card:nth-child(6) { animation-delay: 0.30s; }
+
+/* Cards levantam de leve ao passar o mouse */
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px var(--sombra);
+}
+
+/* Todo conteúdo que chega de uma API aparece com fade, sem nenhum código extra no JavaScript:
+   como o innerHTML cria elementos novos, a animação roda toda vez que os dados atualizam. */
+.card-body > * {
+    animation: surgir 0.45s ease backwards;
+}
+
+.card-body > *:nth-child(2) { animation-delay: 0.05s; }
+.card-body > *:nth-child(3) { animation-delay: 0.10s; }
+.card-body > *:nth-child(4) { animation-delay: 0.15s; }
+.card-body > *:nth-child(n+5) { animation-delay: 0.2s; }
+
+/* "Carregando..." respira enquanto espera a API */
+.card-body > .loading {
+    animation: surgir 0.45s ease backwards, pulsar 1.6s ease-in-out 0.45s infinite;
+}
+
+/* Barras de chuva crescem de baixo para cima, uma após a outra */
+.g-barra {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: crescer 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.g-barra:nth-of-type(2) { animation-delay: 0.05s; }
+.g-barra:nth-of-type(3) { animation-delay: 0.10s; }
+.g-barra:nth-of-type(4) { animation-delay: 0.15s; }
+.g-barra:nth-of-type(5) { animation-delay: 0.20s; }
+.g-barra:nth-of-type(6) { animation-delay: 0.25s; }
+.g-barra:nth-of-type(7) { animation-delay: 0.30s; }
+
+/* Botões respondem ao clique e ao teclado */
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Taxas */
+.taxa-valor {
+    color: var(--primary);
+    font-size: 1.05rem;
+}
