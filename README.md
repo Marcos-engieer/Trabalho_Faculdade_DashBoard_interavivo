@@ -3,8 +3,6 @@
 
 Painel web feito com **HTML, CSS e JavaScript puros** (sem frameworks e sem bibliotecas) que consulta APIs públicas e gratuitas e mostra clima, previsão, CEP, câmbio, taxas econômicas e feriados em cards. Tem tema claro/escuro com transição suave, gráficos desenhados à mão em SVG e animações leves.
 
-> Projeto de estudo da disciplina de desenvolvimento web (Aula 4 — Dashboard com APIs).
-
 <!-- Dica: adicione aqui uma captura de tela do projeto, por exemplo:
 ![Dashboard no tema claro](docs/tema-claro.png)
 ![Dashboard no tema escuro](docs/tema-escuro.png)
